@@ -20,14 +20,15 @@ namespace _5lab_1sem_2year
 
         public override void DrawBlack()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawPolygon(Pens.Black, GetPoints());
+            using (Graphics g = form.CreateGraphics())
+                g.DrawPolygon(Pens.Black, GetPoints());
         }
 
         public override void HideDrawingBackGround()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawPolygon(new Pen(form.BackColor), GetPoints());
+            using (Graphics g = form.CreateGraphics())
+            using (Pen p = new Pen(form.BackColor))
+                g.DrawPolygon(p, GetPoints());
         }
 
         Point[] GetPoints()
