@@ -10,41 +10,33 @@ namespace _5lab_1sem_2year
 {
     internal class Rhomb : Figure
     {
-        protected int hdiagX;
-        protected int hdiagY;
-        public Rhomb(Form form, int x, int y, int diagX, int diagY) : base(form, x, y)
+        protected int horDiagLen;
+        protected int vertDiagLen;
+        public Rhomb(Form form, int x, int y, int horDiagLen, int vertDiagLen) : base(form, x, y)
         {
-            this.hdiagX = diagX/2;
-            this.hdiagY = diagY/2;
+            this.horDiagLen = horDiagLen;
+            this.vertDiagLen = vertDiagLen;
         }
 
         public override void DrawBlack()
         {
             Graphics g = form.CreateGraphics();
-            g.DrawPolygon(Pens.Black, new Point[] { 
-                new Point(centerX - hdiagX, centerY), 
-                new Point(centerX, centerY - hdiagY),
-                new Point(centerX + hdiagX, centerY),
-                new Point(centerX, centerY + hdiagY)});
+            g.DrawPolygon(Pens.Black, GetPoints());
         }
 
         public override void HideDrawingBackGround()
         {
             Graphics g = form.CreateGraphics();
-            g.DrawPolygon(new Pen(form.BackColor), new Point[] {
-                new Point(centerX - hdiagX, centerY),
-                new Point(centerX, centerY - hdiagY),
-                new Point(centerX + hdiagX, centerY),
-                new Point(centerX, centerY + hdiagY)});
+            g.DrawPolygon(new Pen(form.BackColor), GetPoints());
         }
 
         Point[] GetPoints()
         {
             return new Point[] {
-                new Point(this.centerX - hdiagX, centerY),
-                new Point(centerX, centerY - hdiagY),
-                new Point(centerX, centerY + hdiagY),
-                new Point(centerX + hdiagX, centerY)};
+                new Point(centerX - horDiagLen/2, centerY),
+                new Point(centerX, centerY - vertDiagLen/2),
+                new Point(centerX + horDiagLen/2, centerY),
+                new Point(centerX, centerY + vertDiagLen/2)};
         }
     }
 }
