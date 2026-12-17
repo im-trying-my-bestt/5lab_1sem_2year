@@ -18,13 +18,14 @@ namespace _5lab_1sem_2year
 
         public override void DrawBlack()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawEllipse(Pens.Black, centerX - radius, centerY - radius, 2 * radius, 2 * radius);
+            using (Graphics g = form.CreateGraphics())
+                g.DrawEllipse(Pens.Black, centerX - radius, centerY - radius, 2 * radius, 2 * radius);
         }
         public override void HideDrawingBackGround()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawEllipse(new Pen(form.BackColor), centerX - radius, centerY - radius, 2 * radius, 2 * radius);
+            using (Graphics g = form.CreateGraphics())
+            using (Pen p = new Pen(form.BackColor))
+                g.DrawEllipse(p, centerX - radius, centerY - radius, 2 * radius, 2 * radius);
         }
     }
 }

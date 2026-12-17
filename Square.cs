@@ -19,14 +19,15 @@ namespace _5lab_1sem_2year
 
         public override void DrawBlack()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawRectangle(Pens.Black, centerX - sideLen/2, centerY - sideLen/2, sideLen, sideLen);
+            using (Graphics g = form.CreateGraphics())
+                g.DrawRectangle(Pens.Black, centerX - sideLen/2, centerY - sideLen/2, sideLen, sideLen);
         }
 
         public override void HideDrawingBackGround()
         {
-            Graphics g = form.CreateGraphics();
-            g.DrawRectangle(new Pen(form.BackColor), centerX - sideLen/2, centerY - sideLen/2, sideLen, sideLen);
+            using (Graphics g = form.CreateGraphics())
+            using (Pen p = new Pen(form.BackColor))
+                g.DrawRectangle(p, centerX - sideLen/2, centerY - sideLen/2, sideLen, sideLen);
         }
     }
 }
